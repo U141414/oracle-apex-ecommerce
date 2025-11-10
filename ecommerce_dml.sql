@@ -1,0 +1,63 @@
+-- DML (Data Manipulation Language) for E-commerce Schema - Dummy Data
+
+-- 1. CATEGORIES Data
+INSERT INTO CATEGORIES (CATEGORY_NAME, DESCRIPTION) VALUES ('Electronics', 'Smartphones, Laptops, and Accessories');
+INSERT INTO CATEGORIES (CATEGORY_NAME, DESCRIPTION) VALUES ('Books', 'Fiction, Non-Fiction, and Educational');
+INSERT INTO CATEGORIES (CATEGORY_NAME, DESCRIPTION) VALUES ('Apparel', 'Clothing, Shoes, and Accessories');
+INSERT INTO CATEGORIES (CATEGORY_NAME, DESCRIPTION) VALUES ('Home & Kitchen', 'Appliances and Decor');
+INSERT INTO CATEGORIES (CATEGORY_NAME, DESCRIPTION) VALUES ('Sports', 'Fitness and Outdoor Gear');
+
+-- 2. CUSTOMERS Data
+INSERT INTO CUSTOMERS (FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, CITY, COUNTRY) VALUES ('أحمد', 'علي', 'ahmad.ali@example.com', '0501234567', 'شارع الملك فهد', 'الرياض', 'السعودية');
+INSERT INTO CUSTOMERS (FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, CITY, COUNTRY) VALUES ('فاطمة', 'محمد', 'fatima.mohammad@example.com', '0559876543', 'طريق الكورنيش', 'جدة', 'السعودية');
+INSERT INTO CUSTOMERS (FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, CITY, COUNTRY) VALUES ('خالد', 'سالم', 'khalid.salem@example.com', '0561122334', 'حي السلام', 'الدمام', 'السعودية');
+INSERT INTO CUSTOMERS (FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, CITY, COUNTRY) VALUES ('نورة', 'عبدالله', 'noura.abdullah@example.com', '0534455667', 'شارع التحلية', 'الرياض', 'السعودية');
+INSERT INTO CUSTOMERS (FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, CITY, COUNTRY) VALUES ('يوسف', 'حسن', 'yousef.hassan@example.com', '0597788990', 'حي الروضة', 'جدة', 'السعودية');
+
+-- 3. PRODUCTS Data (Using CATEGORY_ID from above: 1=Electronics, 2=Books, 3=Apparel, 4=Home & Kitchen, 5=Sports)
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('هاتف ذكي X10', 'أحدث هاتف ذكي بشاشة OLED وكاميرا 108MP', 3500.00, 1, 50);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('لابتوب فائق النحافة', 'لابتوب بمعالج i7 وذاكرة 16GB', 5800.00, 1, 30);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('كتاب فن البرمجة', 'كتاب تعليمي عن أساسيات البرمجة المتقدمة', 120.50, 2, 100);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('قميص قطني رجالي', 'قميص أزرق فاتح 100% قطن', 85.00, 3, 200);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('طقم أواني طهي', 'طقم 10 قطع من الستانلس ستيل المقاوم للصدأ', 450.00, 4, 75);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('سماعات بلوتوث رياضية', 'سماعات مقاومة للماء مع عمر بطارية طويل', 199.99, 1, 150);
+INSERT INTO PRODUCTS (PRODUCT_NAME, DESCRIPTION, PRICE, CATEGORY_ID, STOCK_QUANTITY) VALUES ('كرة قدم جلدية', 'كرة قدم احترافية من الجلد الطبيعي', 95.00, 5, 80);
+
+-- 4. ORDERS Data (CUSTOMER_ID: 1=أحمد, 2=فاطمة, 3=خالد, 4=نورة, 5=يوسف)
+-- أحمد (1) - طلبين
+INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS, SHIPPING_ADDRESS) VALUES (1, SYSTIMESTAMP - INTERVAL '10' DAY, 3500.00, 'DELIVERED', 'شارع الملك فهد، الرياض');
+INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS, SHIPPING_ADDRESS) VALUES (1, SYSTIMESTAMP - INTERVAL '5' DAY, 120.50, 'SHIPPED', 'شارع الملك فهد، الرياض');
+-- فاطمة (2) - طلب واحد
+INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS, SHIPPING_ADDRESS) VALUES (2, SYSTIMESTAMP - INTERVAL '15' DAY, 5800.00 + 85.00, 'DELIVERED', 'طريق الكورنيش، جدة');
+-- خالد (3) - طلب واحد
+INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS, SHIPPING_ADDRESS) VALUES (3, SYSTIMESTAMP - INTERVAL '2' DAY, 450.00 + 199.99, 'PROCESSING', 'حي السلام، الدمام');
+-- نورة (4) - طلب واحد
+INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS, SHIPPING_ADDRESS) VALUES (4, SYSTIMESTAMP - INTERVAL '1' DAY, 95.00, 'PENDING', 'شارع التحلية، الرياض');
+
+-- 5. ORDER_ITEMS Data (ORDER_ID: 1-5, PRODUCT_ID: 1-7)
+-- Order 1 (أحمد): هاتف ذكي X10 (3500.00)
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (1, 1, 1, 3500.00);
+-- Order 2 (أحمد): كتاب فن البرمجة (120.50)
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (2, 3, 1, 120.50);
+-- Order 3 (فاطمة): لابتوب (5800.00) + قميص (85.00)
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (3, 2, 1, 5800.00);
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (3, 4, 1, 85.00);
+-- Order 4 (خالد): طقم أواني (450.00) + سماعات (199.99)
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (4, 5, 1, 450.00);
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (4, 6, 1, 199.99);
+-- Order 5 (نورة): كرة قدم (95.00)
+INSERT INTO ORDER_ITEMS (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE) VALUES (5, 7, 1, 95.00);
+
+-- 6. REVIEWS Data (PRODUCT_ID: 1-7, CUSTOMER_ID: 1-5)
+-- Review for هاتف ذكي X10 (ID 1)
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (1, 1, 5, 'منتج ممتاز، الكاميرا مذهلة.');
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (1, 2, 4, 'جيد جداً، لكن السعر مرتفع قليلاً.');
+-- Review for لابتوب فائق النحافة (ID 2)
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (2, 2, 5, 'أداء سريع وتصميم أنيق.');
+-- Review for كتاب فن البرمجة (ID 3)
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (3, 1, 5, 'كتاب رائع للمبرمجين المتقدمين.');
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (3, 3, 4, 'محتوى قيم، يحتاج إلى بعض التحديث.');
+-- Review for طقم أواني طهي (ID 5)
+INSERT INTO REVIEWS (PRODUCT_ID, CUSTOMER_ID, RATING, REVIEW_TEXT) VALUES (5, 4, 3, 'جودة متوسطة، لكنها تؤدي الغرض.');
+
+COMMIT;
